@@ -49,7 +49,7 @@ namespace Calculator
         {
             string tmp = label1.Text.Trim();
 
-            return tmp[tmp.Length - 1] == '+' || tmp[tmp.Length - 1] == '-' || tmp[tmp.Length - 1] == '÷' || tmp[tmp.Length - 1] == '×' || tmp[tmp.Length - 1] == '.';
+            return tmp[tmp.Length - 1] == '+' || tmp[tmp.Length - 1] == '-' || tmp[tmp.Length - 1] == '÷' || tmp[tmp.Length - 1] == '×' || tmp[tmp.Length - 1] == '.' || tmp[tmp.Length - 1] == '(';
         }
 
         private void Three_Click(object sender, EventArgs e)
@@ -168,12 +168,13 @@ namespace Calculator
                 {
                     label1.Text = "0";
                     label2.Text = "";
+                    return;
                 }
                 else if (label1.Text[label1.Text.Length - 1] == ' ')
                 {
                     label1.Text = label1.Text.Remove(label1.Text.Length - 2);
 
-                    while (label1.Text[label1.Text.Length - 1] == ' ')
+                    while (label1.Text.Length > 0 && label1.Text[label1.Text.Length - 1] == ' ')
                     {
                         label1.Text = label1.Text.Remove(label1.Text.Length - 1);
                     }
@@ -181,6 +182,12 @@ namespace Calculator
                 else
                 {
                     label1.Text = label1.Text.Remove(label1.Text.Length - 1);
+                }
+
+                if (label1.Text.Length <= 1)
+                {
+                    label1.Text = "0";
+                    label2.Text = "";
                 }
             }
             
